@@ -40,7 +40,6 @@ function RouteComponent() {
 
         setLink(data.link);
       } catch (error) {
-        console.error('Error fetching poll:', error);
       } finally {
         setLoading(false);
       }

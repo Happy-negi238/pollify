@@ -72,7 +72,7 @@ export const Navbar = () => {
                             <>
                                 <Link
                                     to="/createpoll"
-                                    className="border border-black px-5 py-2 text-sm font-medium hover:bg-black hover:text-white transition"
+                                    className="rounded border border-black px-5 py-2 text-sm font-medium hover:bg-black hover:text-white transition"
                                 >
                                     Create Poll
                                 </Link>
@@ -89,8 +89,11 @@ export const Navbar = () => {
                                     {showDropdown && (
                                         <div className="absolute top-full right-0 mt-3 bg-white border
                                          border-zinc-300 shadow-lg rounded z-50 ">
-                                            <button className="w-full px-6 py-2 text-left cursor-pointer text-md">
-                                                Dashboard
+                                            <button className="w-40 px-6 py-2 text-left cursor-pointer text-md">
+                                                <Link to="/createpoll"
+                                                className="w-full ">
+                                                Create Poll
+                                                </Link>
                                             </button>
                                             <button
                                                 onClick={handleLogout}

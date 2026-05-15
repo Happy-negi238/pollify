@@ -118,7 +118,6 @@ export function createRoutes(io: Server) {
                 link: `${BASE_URL}/polldetails/${newPoll._id}`,
             });
         } catch (error) {
-            console.error("Error creating poll:", error);
             res.status(500).json({
                 success: false,
                 message: "Failed to create poll",
@@ -147,7 +146,6 @@ export function createRoutes(io: Server) {
                 link: createdURL,
             });
         } catch (error) {
-            console.error("Error fetching poll:", error);
             res.status(500).json({
                 success: false,
                 message: "Failed to fetch poll",
@@ -200,9 +198,6 @@ export function createRoutes(io: Server) {
                         return;
                     }
 
-                    const value = poll.answers.map(ans => console.log(ans));
-                    console.log("value: ", value);
-                    
                     livePollData = {
                         answers: poll.answers.map((ans) => ({ ...ans.toObject() || ans })),
                         responseTotal: poll.responseTotal,
@@ -239,7 +234,6 @@ export function createRoutes(io: Server) {
                 }
             }
             catch (error) {
-                console.error("Error recording vote:", error);
                 socket.emit("error", {
                     message: "Failed to record vote",
                 });
